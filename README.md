@@ -1,6 +1,6 @@
 # k-frontend-hydrate
 
-K1350 · 预渲染页面接管 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1350 · 预渲染页面接管 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SSR 预渲染页面水合接管器，比对服务端与客户端 DOM 节点数与根标签签名并在失配时安全触发降级重绘。
 
@@ -11,7 +11,7 @@ SSR 预渲染页面水合接管器，比对服务端与客户端 DOM 节点数�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import frontend_hydrate;`：
 
 ```sh
-k add kense-labs/k-frontend-hydrate --version "^0.1.0"
+k add kense-labs/k-frontend-hydrate --version "^0.1.1"
 k lock
 k audit
 ```
