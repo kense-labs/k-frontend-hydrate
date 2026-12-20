@@ -1,7 +1,7 @@
 namespace frontend_hydrate;
 
 import std;
-import .internal.core;
+import .internal.frontend_hydrate_core;
 
 struct HydrateResult {
     ok:              bool = false,
@@ -18,7 +18,7 @@ fn hydrate_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn attach_root(ssr_nodes: i64, ssr_sig: i64, client_nodes: i64, client_sig: i64, strict: bool) -> HydrateResult {
-    if !core::valid_tree(ssr_nodes, ssr_sig) || !core::valid_tree(client_nodes, client_sig) {
+    if !frontend_hydrate_core::valid_tree(ssr_nodes, ssr_sig) || !frontend_hydrate_core::valid_tree(client_nodes, client_sig) {
         return HydrateResult { ok: false, rc: 1, .. };
     }
     if ssr_sig != client_sig || ssr_nodes != client_nodes {
