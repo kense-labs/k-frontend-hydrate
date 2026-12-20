@@ -1,0 +1,8 @@
+{
+  "scope": "SSR 预渲染页面水合接管器，比对服务端与客户端 DOM 节点数与根标签签名并在失配时安全触发降级重绘。",
+  "domain": "SSR 节点数、客户端节点数与根签名共 48 组水合验证。",
+  "mutant": [
+    "    if ssr_sig != client_sig || ssr_nodes != client_nodes {",
+    "    if ssr_sig != client_sig {"
+  ]
+}
