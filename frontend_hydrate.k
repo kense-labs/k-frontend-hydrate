@@ -10,14 +10,14 @@ struct HydrateResult {
     fallback_render: bool = false,
 }
 
-fn hydrate_diagnostic(rc: i64) -> const u8[:] {
+inline fn hydrate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_ssr_or_client_root"; }
     if rc == 2 { return "hydration_mismatch_strict"; }
     return "unknown_error";
 }
 
-fn attach_root(ssr_nodes: i64, ssr_sig: i64, client_nodes: i64, client_sig: i64, strict: bool) -> HydrateResult {
+inline fn attach_root(ssr_nodes: i64, ssr_sig: i64, client_nodes: i64, client_sig: i64, strict: bool) -> HydrateResult {
     if !frontend_hydrate_core::valid_tree(ssr_nodes, ssr_sig) || !frontend_hydrate_core::valid_tree(client_nodes, client_sig) {
         return HydrateResult { ok: false, rc: 1, .. };
     }
